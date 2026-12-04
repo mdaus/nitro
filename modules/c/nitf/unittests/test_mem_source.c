@@ -94,10 +94,12 @@ TEST_CASE(testMemorySource)
     nitf_BandSource_destruct(&bs0);
     nitf_BandSource_destruct(&bs1);
     nitf_BandSource_destruct(&bs2);
+    nitf_BandSource_destruct(&all);
 
     TEST_ASSERT_NULL(bs0);
     TEST_ASSERT_NULL(bs1);
     TEST_ASSERT_NULL(bs2);
+    TEST_ASSERT_NULL(all);
 }
 
 TEST_MAIN(

@@ -147,6 +147,8 @@ TEST_CASE(setReal)
     nitf_Field_snprint(buffer, BUF_SIZE, field);
     TEST_ASSERT_EQ_STR(buffer, "1.23456000E+01");
 
+    nitf_Field_destruct(&field);
+
 
     field = nitf_Field_construct(8, NITF_BCS_A, error);
     TEST_ASSERT(field != NULL);
@@ -159,6 +161,38 @@ TEST_CASE(setReal)
     nitf_Field_snprint(buffer, BUF_SIZE, field);
     TEST_ASSERT_EQ_STR(buffer, "12.34560");
 
+    nitf_Field_destruct(&field);
+}
+
+TEST_CASE(badValues)
+{
+    nitf_Field *nrows = NULL;
+    uint32_t uint32;
+
+    nitf_Error error;
+    nrows = nitf_Field_construct(NITF_NROWS_SZ, NITF_BCS_A, &error);
+
+    nitf_Field_setRawData(nrows, "40000", 5, &error);
+    TEST_ASSERT(nitf_Field_get(nrows, &uint32, NITF_CONV_UINT, sizeof(uint32_t), &error) == NITF_SUCCESS);
+    TEST_ASSERT(uint32 == 40000);
+
+    nitf_Field_setRawData(nrows, "004021", 6, &error);
+    TEST_ASSERT(nitf_Field_get(nrows, &uint32, NITF_CONV_UINT, sizeof(uint32_t), &error) == NITF_SUCCESS);
+    TEST_ASSERT(uint32 == 4021);
+
+    nitf_Field_setRawData(nrows, "  56", 4, &error);
+    TEST_ASSERT(nitf_Field_get(nrows, &uint32, NITF_CONV_UINT, sizeof(uint32_t), &error) == NITF_SUCCESS);
+    TEST_ASSERT(uint32 == 56);
+
+    nitf_Field_setRawData(nrows, "-400", 4, &error);
+    TEST_ASSERT(nitf_Field_get(nrows, &uint32, NITF_CONV_UINT, sizeof(uint32_t), &error) != NITF_SUCCESS);
+
+    nitf_Field_setRawData(nrows, "  -400", 6, &error);
+    TEST_ASSERT(nitf_Field_get(nrows, &uint32, NITF_CONV_UINT, sizeof(uint32_t), &error) != NITF_SUCCESS);
+
+    nitf_Field_destruct(&nrows);
+
+    TEST_ASSERT_NULL(nrows);
 }
 
 TEST_MAIN(
@@ -166,4 +200,5 @@ TEST_MAIN(
     (void)argv;
     CHECK(testField);
     CHECK(setReal);
+    CHECK(badValues);
     )

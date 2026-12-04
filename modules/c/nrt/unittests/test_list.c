@@ -102,6 +102,7 @@ TEST_CASE(testClone)
         TEST_ASSERT(p != NULL);
         const long value = ++i;
         TEST_ASSERT_EQ_INT(NRT_ATO32(p), value);
+        NRT_FREE(p);
     }
 
     TEST_ASSERT_EQ_INT((uint32_t)0, nrt_List_size(dolly));
@@ -163,6 +164,7 @@ TEST_CASE(testIterateRemove)
     {
         char *p = (char *) nrt_List_remove(l, &it);
         TEST_ASSERT(p != NULL);
+        NRT_FREE(p);
     }
     TEST_ASSERT_EQ_INT((uint32_t)0, nrt_List_size(l));
 

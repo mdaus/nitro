@@ -55,7 +55,7 @@ jobs:
     - name: make
       run: |
         cd target-Release
-        cmake --build . -j
+        cmake --build . -j 6
     - name: test
       run: |
         cd target-Release/modules
@@ -79,7 +79,7 @@ jobs:
     - name: make
       run: |
         cd target-Debug
-        cmake --build . -j
+        cmake --build . -j 6
     - name: test
       run: |
         cd target-Debug/modules
@@ -105,7 +105,7 @@ jobs:
     - name: make
       run: |
         cd target-Release
-        cmake --build . -j
+        cmake --build . -j 6
     - name: test
       run: |
         mkdir .git
