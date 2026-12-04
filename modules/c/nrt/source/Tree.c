@@ -2,7 +2,7 @@
  * This file is part of NITRO
  * =========================================================================
  *
- * (C) Copyright 2004 - 2014, MDA Information Systems LLC
+ * (C) Copyright 2004 - 2026 The Stratagem Group, LLC, a CACI, INC. - FEDERAL Company
  *
  * NITRO is free software; you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
@@ -106,23 +106,18 @@ NRTAPI(nrt_TreeNode *) nrt_TreeNode_construct(NRT_DATA * data,
 
 NRTPRIV(void) killNodes(nrt_TreeNode * node)
 {
-    nrt_ListIterator where, end;
-    nrt_List *list;
-
-    list = node->children;
-    /* First thing we need to do is walk the list and find the child */
-    where = nrt_List_begin(list);
-    end = nrt_List_end(list);
-
-    while (nrt_ListIterator_notEqualTo(&where, &end))
+    /* Destroy each node in our list.  */
+    while (!nrt_List_isEmpty(node->children))
     {
-        nrt_TreeNode *child = (nrt_TreeNode *) nrt_ListIterator_get(&where);
+        /* Pop one off the back and delete it */
+        nrt_TreeNode *child = (nrt_TreeNode *)nrt_List_popBack(node->children);
+        /* delete it */
         if (child != node)
         {
             nrt_TreeNode_destruct(&child);
         }
-        nrt_ListIterator_increment(&where);
     }
+    NRT_FREE(node->children);
     NRT_FREE(node);
     /* printf("Destroyed node: %p\n", node); */
 }
@@ -262,7 +257,9 @@ NRTAPI(void) nrt_Tree_destruct(nrt_Tree ** tree)
     if (*tree)
     {
         nrt_TreeNode *root = (*tree)->root;
+        //nrt_List *children = root->children;
         nrt_TreeNode_destruct(&root);
+        //nrt_List_destruct(&children);
         NRT_FREE(*tree);
         *tree = NULL;
     }
