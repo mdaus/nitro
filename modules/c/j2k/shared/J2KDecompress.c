@@ -56,7 +56,7 @@ NITFPRIV(void) implMemFree(void* p);
 
 static const char *ident[] =
 {
-    NITF_PLUGIN_DECOMPRESSION_KEY, "C8", NULL
+    NITF_PLUGIN_DECOMPRESSION_KEY, "C8", "CD", NULL
 };
 
 static nitf_DecompressionInterface interfaceTable =
@@ -87,6 +87,11 @@ NITFAPI(void) C8_cleanup(void)
     /* TODO */
 }
 
+NITFAPI(void) CD_cleanup(void)
+{
+    /* TODO */
+}
+
 NITFPRIV(NITF_BOOL) implFreeBlock(nitf_DecompressionControl* control,
                             uint8_t* block,
                             nitf_Error* error)
@@ -103,6 +108,21 @@ NITFAPI(void*) C8_construct(char *compressionType,
                             nitf_Error* error)
 {
     if (strcmp(compressionType, "C8") != 0)
+    {
+        nitf_Error_init(error,
+                        "Unsupported compression type",
+                        NITF_CTXT,
+                        NITF_ERR_DECOMPRESSION);
+
+        return NULL;
+    }
+    return((void *) &interfaceTable);
+}
+
+NITFAPI(void*) CD_construct(char *compressionType,
+                            nitf_Error* error)
+{
+    if (strcmp(compressionType, "CD") != 0)
     {
         nitf_Error_init(error,
                         "Unsupported compression type",

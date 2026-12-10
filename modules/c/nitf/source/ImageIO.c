@@ -84,6 +84,9 @@ compression of a one byte unsigned image.\n
 /*! \def NITF_IMAGE_IO_COMPRESSION_C8 - JPEG 2000 */
 #define NITF_IMAGE_IO_COMPRESSION_C8            ((uint32_t) 0x00000080)
 
+/*! \def NITF_IMAGE_IO_COMPRESSION_CD - HTJ2K */
+#define NITF_IMAGE_IO_COMPRESSION_CD ((uint32_t) 0x00002000)
+
 /*! \def NITF_IMAGE_IO_COMPRESSION_I1 - Downsampled JPEG, no blocking */
 #define NITF_IMAGE_IO_COMPRESSION_I1            ((uint32_t) 0x00000100)
 
@@ -4102,6 +4105,10 @@ NITFPRIV(int) nitf_ImageIO_decodeCompression(_nitf_ImageIO* nitf,
     {
         nitf->compression = NITF_IMAGE_IO_COMPRESSION_C8;
     }
+    else if (strncmp(compression, "CD", 2) == 0)
+    {
+        nitf->compression = NITF_IMAGE_IO_COMPRESSION_CD;
+    }
     else if (strncmp(compression, "I1", 2) == 0)
     {
         nitf->compression = NITF_IMAGE_IO_COMPRESSION_I1;
@@ -6755,7 +6762,7 @@ NITFPRIV(int) nitf_ImageIO_oneRead(_nitf_ImageIOControl * cntl,
 /* This function is used when FR == DR (no down-Sampling) */
 
 NITFPRIV(int) nitf_ImageIO_readRequest(_nitf_ImageIOControl * cntl,
-                                       nitf_IOInterface* io,
+                           nitf_IOInterface* io,
                                        nitf_Error * error)
 {
     _nitf_ImageIO *nitf;       /* Parent _nitf_ImageIO object */
@@ -6779,53 +6786,53 @@ NITFPRIV(int) nitf_ImageIO_readRequest(_nitf_ImageIOControl * cntl,
             for (band = 0; band < numBands; band++)
             {
                 blockIO = &(cntl->blockIO[col][band]);
-                if (blockIO->doIO)
-                {
-                    if (!(*(nitf->vtbl.reader)) (blockIO, io, error))
-                    {
+    if (blockIO->doIO)
+    {
+        if (!(*(nitf->vtbl.reader)) (blockIO, io, error))
+        {
                         return NITF_FAILURE;
-                    }
-                }
+        }
+    }
 
-                if (nitf->vtbl.unpack != NULL)
-                {
-                    (*(nitf->vtbl.unpack)) (blockIO, error);
-                }
+    if (nitf->vtbl.unpack != NULL)
+    {
+        (*(nitf->vtbl.unpack)) (blockIO, error);
+    }
 
-                if (nitf->vtbl.unformat != NULL)
-                {
-                    (*(nitf->vtbl.unformat)) (blockIO->user.buffer +
-                        blockIO->user.offset.mark,
-                        blockIO->pixelCountDR,
-                        nitf->pixel.shift);
-                }
+    if (nitf->vtbl.unformat != NULL)
+    {
+        (*(nitf->vtbl.unformat)) (blockIO->user.buffer +
+            blockIO->user.offset.mark,
+            blockIO->pixelCountDR,
+            nitf->pixel.shift);
+    }
 
-                /*
-                 * You have to check for last row and not call
-                 * nitf_ImageIO_nextRow because if the last row is the
-                 * last line in the last block, you can
-                 * wind up accessing past the end of the block mask
-                 * while setting-up for
-                 * the non-existant next block.
-                 */
-                if (row != numRows - 1)
-                {
-                    nitf_ImageIO_nextRow(blockIO, 0);
-                }
+    /*
+     * You have to check for last row and not call
+     * nitf_ImageIO_nextRow because if the last row is the
+     * last line in the last block, you can
+     * wind up accessing past the end of the block mask
+     * while setting-up for
+     * the non-existant next block.
+     */
+    if (row != numRows - 1)
+    {
+        nitf_ImageIO_nextRow(blockIO, 0);
+    }
 
-                if (blockIO->rowsUntil == 0)
-                {
-                    /*
-                     * See documentation of nitf_ImageIOBlock  for an
-                     * explaination of the - 1
-                     */
-                    blockIO->rowsUntil = nitf->numRowsPerBlock - 1;
-                }
-                else
-                {
-                    blockIO->rowsUntil -= 1;
-                }
-            }
+    if (blockIO->rowsUntil == 0)
+    {
+        /*
+         * See documentation of nitf_ImageIOBlock  for an
+         * explaination of the - 1
+         */
+        blockIO->rowsUntil = nitf->numRowsPerBlock - 1;
+    }
+    else
+    {
+        blockIO->rowsUntil -= 1;
+    }
+}
 
         }
     }
@@ -7426,7 +7433,7 @@ int nitf_ImageIO_cachedReader(_nitf_ImageIOBlock * blockIO,
     else
     {
         if (nitf->blockControl.number != blockIO->number)
-        {
+      {
             if ((nitf->pixel.type != NITF_IMAGE_IO_PIXEL_TYPE_B)
                   && (nitf->pixel.type != NITF_IMAGE_IO_PIXEL_TYPE_12)
                      && (nitf->compression & NITF_IMAGE_IO_NO_COMPRESSION))
