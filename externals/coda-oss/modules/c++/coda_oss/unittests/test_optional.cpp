@@ -1,0 +1,121 @@
+/* =========================================================================
+ * This file is part of sys-c++
+ * =========================================================================
+ *
+ * (C) Copyright 2004 - 2017, MDA Information Systems LLC
+ *
+ * sys-c++ is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this program; If not,
+ * see <http://www.gnu.org/licenses/>.
+ *
+ */
+
+#include "TestCase.h"
+
+#include <array>
+#include <ostream>
+
+#include "coda_oss/optional.h"
+
+template <typename T>
+std::ostream& operator<<(std::ostream& s, const coda_oss::optional<T>& opt)
+{
+    if (opt.has_value())
+    {
+        s << *opt;
+    }
+    else
+    {
+        s << "[no value]";
+    }
+    return s;
+}
+
+template<typename TOptional>
+static void testOptional_(const TOptional& opt)
+{
+    const coda_oss::optional<int> null;
+    TEST_ASSERT_FALSE(null.has_value());
+    TEST_ASSERT_NOT_EQ(null, 314);
+    TEST_ASSERT_GREATER(314, null);
+    TEST_ASSERT_GREATER_EQ(314, null);
+    TEST_ASSERT_LESSER(null, 314);
+    TEST_ASSERT_LESSER_EQ(null, 314);
+
+    TEST_ASSERT_TRUE(opt.has_value());
+    TEST_ASSERT_EQ(opt, opt);
+    TEST_ASSERT_EQ(314, opt);
+    TEST_ASSERT_GREATER_EQ(opt, opt);
+    TEST_ASSERT_LESSER_EQ(opt, opt);
+
+    TEST_ASSERT_GREATER(opt, 313);
+    TEST_ASSERT_GREATER_EQ(opt, 314);
+    TEST_ASSERT_GREATER_EQ(opt, 313);
+    TEST_ASSERT_LESSER(313, opt);
+    TEST_ASSERT_LESSER_EQ(314, opt);
+    TEST_ASSERT_LESSER_EQ(313, opt);
+
+    const auto other = opt;
+    TEST_ASSERT_EQ(opt, other);
+
+    // assignment
+    TOptional another;
+    another = opt;
+    TEST_ASSERT_EQ(opt, another);
+    another = 314;
+    TEST_ASSERT_EQ(314, another);
+}
+
+TEST_CASE("test_sys_Optional")
+{
+    const coda_oss::optional<int> null;
+    TEST_ASSERT_FALSE(null.has_value());
+
+    {
+        coda_oss::optional<int> opt;
+        TEST_ASSERT_FALSE(opt.has_value());
+        TEST_ASSERT_EQ(null, opt);
+        opt = 314;
+        testOptional_(opt);
+    }
+    {
+        coda_oss::optional<int> opt = 314;
+        testOptional_(opt);
+    }
+    {
+        auto opt = coda_oss::make_optional<int>(314);
+        testOptional_(opt);
+    }
+}
+
+TEST_CASE("test_coda_oss_optional")
+{
+    const coda_oss::optional<int> null;
+    TEST_ASSERT_FALSE(null.has_value());
+
+    {
+        coda_oss::optional<int> opt;
+        TEST_ASSERT_FALSE(opt.has_value());
+        TEST_ASSERT_EQ(null, opt);
+        opt = 314;
+        testOptional_(opt);
+    }
+    {
+        coda_oss::optional<int> opt = 314;
+        testOptional_(opt);
+    }
+    {
+        auto opt = coda_oss::make_optional<int>(314);
+        testOptional_(opt);
+    }
+}
