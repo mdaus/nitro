@@ -4,7 +4,7 @@
 #include <import/nitf.h>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 // this is mostly C with just a touch of C++
 #undef NULL

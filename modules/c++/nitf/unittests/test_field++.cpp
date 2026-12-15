@@ -23,7 +23,7 @@
 #include <nitf/Field.hpp>
 #include <nitf/TestingTest.hpp>
 #include <nitf/FieldDescriptor.hpp>
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 TEST_CASE(testCastOperator)
 {

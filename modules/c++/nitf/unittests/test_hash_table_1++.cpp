@@ -26,7 +26,7 @@
 
 #include <import/nitf.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 /*  For this first test case, the DATA is a simple char*   */
 /*  This case should be trivial since a data pointer is    */

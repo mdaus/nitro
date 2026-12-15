@@ -52,7 +52,7 @@
 #include <nitf/Writer.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 static void setCornersFromDMSBox(nitf::ImageSubheader& header)
 {

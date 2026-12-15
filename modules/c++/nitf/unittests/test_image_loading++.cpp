@@ -29,7 +29,7 @@
 
 using path = std::filesystem::path;
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 static path findInputFile()
 {

@@ -22,7 +22,7 @@
 
 #include <string.h>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 #include <nitf/NITFBufferList.hpp>
 

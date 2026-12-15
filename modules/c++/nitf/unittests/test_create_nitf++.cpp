@@ -50,7 +50,7 @@ CODA_OSS_disable_warning_push
 #include <nitf/../../unittests/nitro_image_.c_>
 CODA_OSS_disable_warning_pop
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 static void populateFileHeader(nitf::Record& record, const std::string& title)
 {

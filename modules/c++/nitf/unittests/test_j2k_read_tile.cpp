@@ -22,7 +22,7 @@
  */
 
 #include <import/nrt.h>
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 TEST_CASE(j2k_read_tile)
 {

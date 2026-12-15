@@ -15,4 +15,7 @@ elseif (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra)
 endif()
 
+add_library(NitroTest INTERFACE)
+target_include_directories(NitroTest INTERFACE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>")
+
 add_subdirectory(nitf)

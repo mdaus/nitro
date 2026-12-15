@@ -27,7 +27,7 @@
 #include <nitf/ImageSegmentComputer.h>
 #include <nitf/ImageBlocker.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 TEST_CASE(testBlockSizedBoundaries)
 {

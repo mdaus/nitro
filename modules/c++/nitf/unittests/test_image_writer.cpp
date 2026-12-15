@@ -34,7 +34,7 @@
 #include <nitf/Record.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 using path = std::filesystem::path;
 

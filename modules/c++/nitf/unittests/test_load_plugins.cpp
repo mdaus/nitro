@@ -28,7 +28,7 @@
 #include <import/nitf.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 static void retrieveTREHandler(const std::string& testName, const char* tre)
 {

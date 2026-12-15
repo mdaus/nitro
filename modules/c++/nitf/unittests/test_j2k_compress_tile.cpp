@@ -40,7 +40,7 @@
 #include <nitf/J2KCompressor.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 struct Image final
 {

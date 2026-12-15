@@ -30,7 +30,7 @@
 #include <import/nitf.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 const std::string output_file = "test_writer_3++.nitf";
 

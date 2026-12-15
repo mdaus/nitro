@@ -22,7 +22,7 @@
 
 #include <import/nitf.h>
 #include <nitf/UnitTests.hpp>
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 TEST_CASE(testNestedMod)
 {

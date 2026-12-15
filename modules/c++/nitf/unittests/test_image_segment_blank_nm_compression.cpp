@@ -16,7 +16,7 @@
 #include <io/FileInputStream.h>
 #include <io/TempFile.h>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 static constexpr int64_t BLOCK_LENGTH = 256;
 static constexpr int64_t ILOC_MAX = 99999;

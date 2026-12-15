@@ -57,7 +57,7 @@
 #include <nitf/J2KCompressor.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include <TestCase.h>
+#include <NitroTestCase.h>
 
 static auto findInputFile(const std::filesystem::path& fn)
 {

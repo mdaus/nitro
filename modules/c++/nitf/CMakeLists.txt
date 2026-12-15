@@ -100,6 +100,7 @@ coda_add_tests(
     MODULE_NAME ${MODULE_NAME}
     DIRECTORY "unittests"
     UNITTEST
+    TEST_LIB NitroTest
     SOURCES
 	test_create_nitf++.cpp
         test_field++.cpp

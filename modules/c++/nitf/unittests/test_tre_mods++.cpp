@@ -30,7 +30,7 @@
 #include <nitf/TRE.hpp>
 #include <nitf/UnitTests.hpp>
 
-#include "TestCase.h"
+#include <NitroTestCase.h>
 
 
  /* =========================================================================
