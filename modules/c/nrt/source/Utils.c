@@ -177,7 +177,7 @@ NRTAPI(void) nrt_Utils_trimString(char *str)
     char* strp;                 /* Pointer into the string */
     size_t i;
 
-    if (*str == '\0')
+    if (str == NULL || *str == '\0')
         return;
 
     /* strip the end */

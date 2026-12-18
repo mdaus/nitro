@@ -164,7 +164,7 @@ TEST_CASE(setReal)
     nitf_Field_destruct(&field);
 }
 
-TEST_CASE(badValues)
+TEST_CASE(goodAndBadValues)
 {
     nitf_Field *nrows = NULL;
     uint32_t uint32;
@@ -200,5 +200,5 @@ TEST_MAIN(
     (void)argv;
     CHECK(testField);
     CHECK(setReal);
-    CHECK(badValues);
+    CHECK(goodAndBadValues);
     )

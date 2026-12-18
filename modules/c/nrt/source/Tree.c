@@ -257,9 +257,7 @@ NRTAPI(void) nrt_Tree_destruct(nrt_Tree ** tree)
     if (*tree)
     {
         nrt_TreeNode *root = (*tree)->root;
-        //nrt_List *children = root->children;
         nrt_TreeNode_destruct(&root);
-        //nrt_List_destruct(&children);
         NRT_FREE(*tree);
         *tree = NULL;
     }
