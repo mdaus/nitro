@@ -819,39 +819,35 @@ NITFPRIV(NITF_BOOL) fromStringToInt(nitf_Field * field,
     }
     memcpy(buffer, field->raw, field->length);
     buffer[field->length] = 0;
+
+    nitf_Field_trimString(buffer);
+
+    char *endptr = NULL;
+    int64_t int64 = strtoll(buffer, &endptr, 10);
+    if (*endptr != '\0')
+    {
+        nitf_Error_initf(error, NITF_CTXT, NITF_ERR_INVALID_PARAMETER,
+                         "Inappropriate signed value [%s]", buffer);
+        return NITF_FAILURE;
+    }
+
     switch (length)
     {
         case 1:
-        {
-            int8_t *int8 = (int8_t *) outData;
-            *int8 = (int8_t) NITF_ATO32(buffer);
-        }
-        break;
+            *((int8_t *)outData) = (int8_t)int64;
+            break;
         case 2:
-        {
-            int16_t *int16 = (int16_t *) outData;
-            *int16 = (int16_t) NITF_ATO32(buffer);
-        }
-        break;
+            *((int16_t *)outData) = (int16_t)int64;
+            break;
         case 4:
-        {
-            int32_t *int32 = (int32_t *) outData;
-            *int32 = NITF_ATO32(buffer);
-        }
-        break;
+            *((int32_t *)outData) = (int32_t)int64;
+            break;
         case 8:
-        {
-            int64_t *int64 = (int64_t *) outData;
-#if defined(__aix__)
-            sscanf(buffer, "%lld", int64);
-#else
-            *int64 = NITF_ATO64(buffer);
-#endif
-        }
-        break;
+            *((int64_t *)outData) = int64;
+            break;
         default:
             nitf_Error_initf(error, NITF_CTXT, NITF_ERR_INVALID_PARAMETER,
-                             NITF_CTXT, "Unsupported length [%ju]", length);
+                             "Unsupported length [%ju]", length);
             return NITF_FAILURE;
     }
     return NITF_SUCCESS;
@@ -872,36 +868,38 @@ NITFPRIV(NITF_BOOL) fromStringToUint(nitf_Field * field,
     }
     memcpy(buffer, field->raw, field->length);
     buffer[field->length] = 0;
+
+    nitf_Field_trimString(buffer);
+    if (!strlen(buffer) || buffer[0] == '-')
+    {
+        nitf_Error_initf(error, NITF_CTXT, NITF_ERR_INVALID_PARAMETER,
+                         "Attempted negative unsigned value [%s]", buffer);
+        return NITF_FAILURE;
+    }
+
+    char *endptr = NULL;
+    uint64_t uint64 = strtoull(buffer, &endptr, 10);
+    if (*endptr != '\0')
+    {
+        nitf_Error_initf(error, NITF_CTXT, NITF_ERR_INVALID_PARAMETER,
+                         "Inappropriate unsigned value [%s]", buffer);
+        return NITF_FAILURE;
+    }
+
     switch (length)
     {
         case 1:
-        {
-            uint8_t *int8 = (uint8_t *) outData;
-            *int8 = (uint8_t) NITF_ATO32(buffer);
-        }
-        break;
+            *((uint8_t *)outData) = (uint8_t)uint64;
+            break;
         case 2:
-        {
-            uint16_t *int16 = (uint16_t *) outData;
-            *int16 = (uint16_t) NITF_ATO32(buffer);
-        }
-        break;
+            *((uint16_t *)outData) = (uint16_t)uint64;
+            break;
         case 4:
-        {
-            uint32_t *int32 = (uint32_t *) outData;
-            *int32 = (uint32_t) NITF_ATOU32(buffer);
-        }
-        break;
+            *((uint32_t *)outData) = (uint32_t)uint64;
+            break;
         case 8:
-        {
-            uint64_t *int64 = (uint64_t *) outData;
-#if defined(__aix__)
-            sscanf(buffer, "%lld", int64);
-#else
-            *int64 = (uint64_t) NITF_ATO64(buffer);
-#endif
-        }
-        break;
+            *((uint64_t *)outData) = uint64;
+            break;
         default:
             nitf_Error_initf(error, NITF_CTXT, NITF_ERR_INVALID_PARAMETER,
                              "Unsupported length [%ju]", length);

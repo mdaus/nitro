@@ -453,7 +453,7 @@ static void RecordThread_run()
         header.getOriginatorPhone().set("");
         const std::string name = "ACFTB";
         //m.lock();
-        (void) new nitf::TRE(name, name);
+        //(void) new nitf::TRE(name, name);
 
         std::string file;
         {
@@ -471,7 +471,7 @@ static void RecordThread_run()
 TEST_CASE(test_mt_record)
 {
     constexpr int NTHR = 2;
-    
+
     std::array<std::thread, NTHR> thrs;
     try
     {

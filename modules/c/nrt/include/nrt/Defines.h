@@ -56,7 +56,7 @@
 #      define  NRT_ATO32(A) strtol(A, (char **)NULL, 10)
 #      define  NRT_ATOU32(A) strtoul(A, (char **)NULL, 10)
 #      define  NRT_ATOU32_BASE(A,B) strtoul(A, (char **)NULL, B)
-#      define  NRT_ATO64(A) _atoi64(A)
+#      define  NRT_ATO64(A) strtoull(A, (char **)NULL, 10)
 #else
 /*
 *  NRTAPI and NRTPROT don't mean as much on Unix since they
@@ -67,11 +67,7 @@
 #      define  NRT_ATO32(A) strtol(A, (char **)NULL, 10)
 #      define  NRT_ATOU32(A) strtoul(A, (char **)NULL, 10)
 #      define  NRT_ATOU32_BASE(A,B) strtoul(A, (char **)NULL, B)
-#      if defined(__aix__)
-#          define  NRT_ATO64(A) strtoll(A, 0, 0)
-#      else
-#          define  NRT_ATO64(A) atoll(A)
-#      endif
+#      define  NRT_ATO64(A) strtoull(A, (char **)NULL, 10)
 #endif
 #define NRT_SNPRINTF snprintf
 #define NRT_VSNPRINTF vsnprintf
@@ -85,7 +81,7 @@
 	#ifdef NITRO_NRT_EXPORTS  // See Exports.h
 		#define NRTAPI(RT) NRTEXPORT(RT)
 	#else
-		#define NRTAPI(RT) NRT_C NITRO_NRT_library_import RT // extern "C" __declspec(dllimport) void* foo();		
+		#define NRTAPI(RT) NRT_C NITRO_NRT_library_import RT // extern "C" __declspec(dllimport) void* foo();
 	#endif
 #endif
 

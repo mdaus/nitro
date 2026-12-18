@@ -3,6 +3,7 @@
 
 #include <import/nitf.h>
 #include <nitf/UnitTests.hpp>
+#include <str/Manip.h>
 
 #include "TestCase.h"
 
@@ -123,24 +124,11 @@ TEST_CASE(test_nitf_Record_unmergeTREs_crash)
 
     /*  This parses all header data within the NITF  */
     nitf_Record* record = nitf_Reader_read(reader, io, &error);
-    TEST_ASSERT_NOT_NULL(record);
-
-    /* Open the output IO Handle */
-    nitf_IOHandle output = nitf_IOHandle_create("bug2_crash_out.ntf", NITF_ACCESS_WRITEONLY, NITF_CREATE, &error);
-    if (NITF_INVALID_HANDLE(output))
-    {
-        TEST_ASSERT_FALSE(true);
-    }
-
-    nitf_Writer* writer = nitf_Writer_construct(&error);
-    TEST_ASSERT_NOT_NULL(writer);
-    (void)nitf_Writer_prepare(writer, record, output, &error);
+    TEST_ASSERT(str::startsWith(error.message, "Inappropriate unsigned value"));
+    TEST_ASSERT_NULL(record);
 
     nitf_IOHandle_close(io);
-    nitf_Record_destruct(&record);
     nitf_Reader_destruct(&reader);
-
-    TEST_ASSERT_TRUE(true);
 }
 
 TEST_CASE(test_nitf_Record_unmergeTREs_hangs)
@@ -161,25 +149,11 @@ TEST_CASE(test_nitf_Record_unmergeTREs_hangs)
 
     /*  This parses all header data within the NITF  */
     nitf_Record* record = nitf_Reader_read(reader, io, &error);
-    TEST_ASSERT_NOT_NULL(record);
+    TEST_ASSERT(str::startsWith(error.message, "Inappropriate unsigned value"));
+    TEST_ASSERT_NULL(record);
 
-    /* Open the output IO Handle */
-    nitf_IOHandle output = nitf_IOHandle_create("bug6_hangs_out.ntf", NITF_ACCESS_WRITEONLY, NITF_CREATE, &error);
-    if (NITF_INVALID_HANDLE(output))
-    {
-        TEST_ASSERT_FALSE(true);
-    }
-
-    nitf_Writer* writer = nitf_Writer_construct(&error);
-    TEST_ASSERT_NOT_NULL(writer);
-    (void)nitf_Writer_prepare(writer, record, output, &error);
-    
     nitf_IOHandle_close(io);
-    nitf_Writer_destruct(&writer);
-    nitf_Record_destruct(&record);
     nitf_Reader_destruct(&reader);
-
-    TEST_ASSERT_TRUE(true);
 }
 
 TEST_CASE(test_defaultRead_crash)
